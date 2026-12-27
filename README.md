@@ -48,7 +48,7 @@ Default *Suspension* for domains is "BILLmanager only": the User API cannot susp
 ## Tested
 
 1. CI: the real executable is run like BILLmanager runs it against a simulated BILLmanager (SQLite database with BILLmanager's columns, fake `mgrctl`) and a stateful mock of the User API: registration with contact creation, retry without a second order, transfer with EPP code, renewal once per period, name servers, sync, close, suspension modes, unavailable domain.
-2. OTE: Not run on OTE.
+2. OTE: 27/12/2026, a new .com name: `open` (contact creation, `service_profile2processingmodule.edit`, order, payment, `domain.open`), `sync_item` (expiry date + status 2), `prolong`, `update_ns`, `close` (auto-renew off) passed against the real OTE API; `suspend`/`resume` refused as designed with the default "fail" setting used in the test.
 
 ## License
 
