@@ -48,7 +48,7 @@ Mặc định *Suspension* với tên miền là "chỉ trong BILLmanager": User
 ## Đã kiểm thử
 
 1. CI: chạy chính chương trình module như BILLmanager chạy, với BILLmanager mô phỏng (CSDL SQLite có các cột của BILLmanager, `mgrctl` giả) và User API giả có trạng thái: đăng ký kèm tạo liên hệ, chạy lại không đặt lần hai, chuyển về có mã EPP, gia hạn mỗi kỳ một lần, name server, đồng bộ, đóng, chế độ tạm ngưng, tên miền đã có người đăng ký.
-2. OTE: Chưa chạy trên OTE.
+2. OTE: 27/12/2026, một tên .com mới: `open` (tạo liên hệ, `service_profile2processingmodule.edit`, đặt mua, thanh toán, `domain.open`), `sync_item` (ngày hết hạn + trạng thái 2), `prolong`, `update_ns`, `close` (tắt tự gia hạn) chạy được với OTE API thật; `suspend`/`resume` bị từ chối đúng thiết kế với cấu hình "fail" dùng khi thử.
 
 ## Giấy phép
 
