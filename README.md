@@ -1,12 +1,22 @@
-# HiTechCloud domain registrar for BILLmanager 6
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Domain Registrar for BILLmanager: Registrar module for BILLmanager 6 with .vn contacts, renewals and name servers"></p>
 
-[Tiếng Việt](README.vi.md) · Part of the [HiTechCloud modules for BILLmanager](https://github.com/hitechcloudvn/hitechcloud-billmanager-core)
+# HiTechCloud Domain Registrar for BILLmanager
 
-ISPsystem BILLmanager 6 registrar module **`pmhitechclouddomains`** (product type `domain`): register, transfer and renew .vn and international domains on your my.hitechcloud.vn reseller account through the public HiTechCloud User API.
+**English** · [Tiếng Việt](README.vi.md)
+
+Registrar module `pmhitechclouddomains` for ISPsystem BILLmanager 6, product type `domain`. It registers, transfers and renews .vn and international domains on your [my.hitechcloud.vn](https://my.hitechcloud.vn) reseller account through the public User API. The shared code is [hitechcloud-billmanager-core](https://github.com/hitechcloudvn/hitechcloud-billmanager-core), bundled in the release zip.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-billmanager-domains-en.pptx), [PDF](docs/presentation/hitechcloud-billmanager-domains-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Commands the module handles: Registration; Transfer; Renewal; Name server; Sync; Close"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Owner contact → Availability → Order and payment → Operation closed"></p>
 
 ## Install
 
-1. Download `hitechcloud-billmanager-domains-vX.Y.Z.zip` from [Releases](../../releases), check it against `SHA256SUMS`, unzip it on the BILLmanager server and run `sh hitechcloud-billmanager-domains/install.sh` as root. It copies `processing/pmhitechclouddomains`, `etc/xml/billmgr_mod_pmhitechclouddomains.xml` and `lib/hitechcloud-billmanager-domains/` into `/usr/local/mgr5` and clears the BILLmanager XML cache.
+1. Download `hitechcloud-billmanager-domains-vX.Y.Z.zip` from [Releases](https://github.com/hitechcloudvn/hitechcloud-billmanager-domains/releases), check it against `SHA256SUMS`, unzip it on the BILLmanager server and run `sh hitechcloud-billmanager-domains/install.sh` as root. It copies `processing/pmhitechclouddomains`, `etc/xml/billmgr_mod_pmhitechclouddomains.xml` and `lib/hitechcloud-billmanager-domains/` into `/usr/local/mgr5` and clears the BILLmanager XML cache.
 2. BILLmanager: *Integration → Processing modules → Add → HiTechCloud Domains*. Fill the settings below; *Check connection* calls `GET /details`.
 3. Assign the module to your domain zones (tariffs of type *Domain names*) and set your selling prices.
 
@@ -32,7 +42,7 @@ Default *Suspension* for domains is "BILLmanager only": the User API cannot susp
 | `prolong` | `POST /domain/{id}/renew` (years = period / 12) + credit, once per expiry date | `service.postprolong` |
 | `update_ns` | `PUT /domain/{id}/ns` (service parameters `ns0`…`ns9`) | none |
 | `cancel_prolong` | `PUT /domain/{id}/autorenew` off | none |
-| `close` | `PUT /domain/{id}/autorenew` off — **the User API cannot delete a domain**; it simply expires | `service.postclose` |
+| `close` | `PUT /domain/{id}/autorenew` off: **the User API cannot delete a domain**; it simply expires | `service.postclose` |
 | `suspend` / `resume` | no User API → BILLmanager only (default) or fail | `service.postsuspend` / `service.postresume` |
 | `sync_item` | `GET /domain/{id}`: expiry date and status | `service.setexpiredate`, `service.setstatus` |
 | `get_contact_type` | owner, admin, tech, bill; name servers required; EPP code required for transfers | stdout |
@@ -53,3 +63,7 @@ Default *Suspension* for domains is "BILLmanager only": the User API cannot susp
 ## License
 
 MIT
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
